@@ -1,0 +1,402 @@
+/* ===========================================================
+   Laikipia Track — visual identity
+   Palette drawn from the rangeland itself: bark, dust, acacia,
+   ochre soil, dry-season sky. A slab serif for field-notebook
+   headings, plain sans for body copy, mono for data labels.
+   =========================================================== */
+
+:root {
+  --ink: #26302a;
+  --bark: #3a3226;
+  --sand: #ece3ce;
+  --sand-deep: #ddd0af;
+  --paper: #faf7ee;
+  --acacia: #3f5d45;
+  --acacia-deep: #2c4230;
+  --ochre: #c17f2b;
+  --ochre-deep: #96611f;
+  --soil: #9c4a2e;
+  --sky: #6f93a0;
+  --line: #cfc2a0;
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: "Work Sans", -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+h1, h2 {
+  font-family: "Zilla Slab", Georgia, serif;
+  color: var(--bark);
+  margin: 0 0 0.4em;
+}
+
+h1 { font-size: 2rem; font-weight: 600; line-height: 1.15; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+
+a { color: var(--acacia-deep); }
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px 32px;
+  flex-wrap: wrap;
+}
+
+.topbar__brand { display: flex; align-items: center; gap: 12px; }
+
+.topbar__mark {
+  font-size: 1.4rem;
+  color: var(--ochre);
+}
+
+.topbar__title {
+  font-family: "Zilla Slab", serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.topbar__subtitle {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b8c2ba;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.topbar__nav { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.topbar__nav a {
+  color: #d8dfd8;
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  transition: background 0.15s ease;
+}
+
+.topbar__nav a:hover { background: rgba(255, 255, 255, 0.08); }
+
+.topbar__nav a.is-active {
+  background: var(--acacia);
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.footer {
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ochre-deep);
+  padding: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Flash messages ---------- */
+
+.flash-stack { margin-bottom: 24px; }
+
+.flash {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  border-left: 4px solid var(--acacia);
+  background: #eef3ea;
+}
+
+.flash--error {
+  border-left-color: var(--soil);
+  background: #f6e9e3;
+}
+
+/* ---------- Hero (dashboard) ---------- */
+
+.hero {
+  padding: 32px 0 40px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.hero__eyebrow, .section-header__eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ochre-deep);
+  margin-bottom: 10px;
+}
+
+.hero h1 { max-width: 720px; }
+.hero p { max-width: 600px; color: var(--bark); }
+
+/* ---------- Stat grid ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--acacia);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.stat-card--grazing { border-top-color: var(--sky); }
+.stat-card--degradation { border-top-color: var(--soil); }
+.stat-card--livestock { border-top-color: var(--ochre); }
+
+.stat-card__value {
+  font-family: "Zilla Slab", serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stat-card__label {
+  font-size: 0.85rem;
+  color: var(--bark);
+  margin: 4px 0 12px;
+}
+
+.stat-card__link {
+  font-size: 0.8rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ---------- Panels / tables (dashboard) ---------- */
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+.table th {
+  text-align: left;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ochre-deep);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 4px;
+}
+.table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #ece4d0;
+}
+
+.empty {
+  color: #8a8069;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ---------- Section headers (tool pages) ---------- */
+
+.section-header { margin-bottom: 28px; }
+.section-header p { max-width: 560px; color: var(--bark); }
+
+/* ---------- Forms ---------- */
+
+.layout-split {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.form { display: flex; flex-direction: column; gap: 14px; }
+
+.form-row { display: flex; gap: 12px; }
+.form-row label { flex: 1; }
+
+label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--bark);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--acacia);
+  outline-offset: 1px;
+}
+
+textarea { resize: vertical; }
+
+.btn {
+  background: var(--acacia);
+  color: #fff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s ease;
+}
+
+.btn:hover { background: var(--acacia-deep); }
+
+.btn--small {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+/* ---------- Record lists ---------- */
+
+.list-card h2 { margin-bottom: 14px; }
+
+.record-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.record {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #ece4d0;
+  padding-bottom: 14px;
+}
+
+.record__photo {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+
+.record__body { flex: 1; }
+
+.record__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.record__meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: #7a7156;
+}
+
+.record__notes {
+  font-size: 0.85rem;
+  margin: 6px 0;
+  color: var(--bark);
+}
+
+.record__footer {
+  font-size: 0.72rem;
+  color: #9a9078;
+  margin-top: 4px;
+}
+
+.status-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---------- Tags ---------- */
+
+.tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--sand-deep);
+  color: var(--bark);
+}
+
+.tag--severe, .tag--closed { background: #f0d9cd; color: var(--soil); }
+.tag--moderate, .tag--resting { background: #f2e3c4; color: var(--ochre-deep); }
+.tag--low, .tag--open { background: #dde8dc; color: var(--acacia-deep); }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .layout-split { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .panel-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .page { padding: 24px 16px 60px; }
+  .topbar { padding: 14px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Grazing Mapping — Laikipia Track{% endblock %}
+{% block content %}
+
+<section class="section-header">
+  <div class="section-header__eyebrow">Manager tool</div>
+  <h1>Grazing Zone Mapping</h1>
+  <p>Map grazing zones and their carrying capacity so pasture use stays
+     sustainable across the dry and wet seasons.</p>
+</section>
+
+<div class="layout-split">
+  <form class="card form" method="POST">
+    <label>Zone name
+      <input type="text" name="name" placeholder="e.g. Ol Pejeta North Block" required>
+    </label>
+
+    <div class="form-row">
+      <label>Latitude
+        <input type="text" name="latitude" placeholder="0.4021">
+      </label>
+      <label>Longitude
+        <input type="text" name="longitude" placeholder="36.9012">
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>Capacity (livestock units)
+        <input type="number" name="capacity" min="0" placeholder="e.g. 250">
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="Open">Open</option>
+          <option value="Resting">Resting</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </label>
+    </div>
+
+    <label>Notes
+      <textarea name="notes" rows="3" placeholder="Pasture condition, water access..."></textarea>
+    </label>
+
+    <button type="submit" class="btn">Save zone</button>
+  </form>
+
+  <div class="card list-card">
+    <h2>Mapped zones ({{ zones|length }})</h2>
+    {% if zones %}
+      <ul class="record-list">
+        {% for z in zones %}
+        <li class="record">
+          <div class="record__body">
+            <div class="record__title">{{ z.name }}
+              <span class="tag tag--{{ z.status|lower }}">{{ z.status }}</span>
+            </div>
+            {% if z.latitude and z.longitude %}
+              <div class="record__meta">{{ z.latitude }}, {{ z.longitude }}</div>
+            {% endif %}
+            {% if z.capacity_livestock_units %}
+              <div class="record__meta">Capacity: {{ z.capacity_livestock_units }} livestock units</div>
+            {% endif %}
+            {% if z.notes %}<p class="record__notes">{{ z.notes }}</p>{% endif %}
+            <div class="record__footer">Mapped {{ z.created_at }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No zones mapped yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

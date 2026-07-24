@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Livestock Tracking — Laikipia Track{% endblock %}
+{% block content %}
+
+<section class="section-header">
+  <div class="section-header__eyebrow">Livestock owner tool</div>
+  <h1>Livestock Tracking</h1>
+  <p>Record livestock numbers per zone so grazing pressure can be tracked
+     against each zone's capacity.</p>
+</section>
+
+<div class="layout-split">
+  <form class="card form" method="POST">
+    <label>Owner name
+      <input type="text" name="owner_name" placeholder="e.g. James Lekiluai" required>
+    </label>
+
+    <div class="form-row">
+      <label>Animal type
+        <select name="animal_type" required>
+          <option value="">Select...</option>
+          <option>Cattle</option>
+          <option>Goats</option>
+          <option>Sheep</option>
+          <option>Camels</option>
+          <option>Donkeys</option>
+        </select>
+      </label>
+      <label>Count
+        <input type="number" name="count" min="1" required>
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>Grazing zone
+        <select name="zone_id">
+          <option value="">Unassigned</option>
+          {% for z in zones %}
+            <option value="{{ z.id }}">{{ z.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Date
+        <input type="date" name="recorded_date">
+      </label>
+    </div>
+
+    <button type="submit" class="btn">Save record</button>
+  </form>
+
+  <div class="card list-card">
+    <h2>Records ({{ records|length }})</h2>
+    {% if records %}
+      <ul class="record-list">
+        {% for r in records %}
+        <li class="record">
+          <div class="record__body">
+            <div class="record__title">{{ r.owner_name }} <span class="record__meta">{{ r.animal_type }} &times;{{ r.count }}</span></div>
+            <div class="record__meta">{{ r.zone_name or 'No zone assigned' }} · {{ r.recorded_date }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No livestock records yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

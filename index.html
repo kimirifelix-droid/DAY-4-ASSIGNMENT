@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Laikipia Track{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero__eyebrow">Field data, one record at a time</div>
+  <h1>Every sighting, zone and report feeds one shared picture of the rangeland.</h1>
+  <p>Rangers, pastoralists and conservancy managers log data from the field.
+     This dashboard turns those individual entries into the evidence base
+     policymakers and communities need to act on drought, degradation and
+     human&ndash;wildlife conflict before they escalate.</p>
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card stat-card--wildlife">
+    <div class="stat-card__value">{{ stats.wildlife }}</div>
+    <div class="stat-card__label">Wildlife sightings logged</div>
+    <a href="{{ url_for('wildlife') }}" class="stat-card__link">Record a sighting &rarr;</a>
+  </div>
+  <div class="stat-card stat-card--grazing">
+    <div class="stat-card__value">{{ stats.zones }}</div>
+    <div class="stat-card__label">Grazing zones mapped</div>
+    <a href="{{ url_for('grazing') }}" class="stat-card__link">Map a zone &rarr;</a>
+  </div>
+  <div class="stat-card stat-card--degradation">
+    <div class="stat-card__value">{{ stats.degradation }}</div>
+    <div class="stat-card__label">Degradation reports</div>
+    <a href="{{ url_for('degradation') }}" class="stat-card__link">Report degraded land &rarr;</a>
+  </div>
+  <div class="stat-card stat-card--livestock">
+    <div class="stat-card__value">{{ stats.livestock_units }}</div>
+    <div class="stat-card__label">Livestock recorded</div>
+    <a href="{{ url_for('livestock') }}" class="stat-card__link">Add a record &rarr;</a>
+  </div>
+</section>
+
+<section class="panel-grid">
+  <div class="panel">
+    <h2>Recent wildlife sightings</h2>
+    {% if recent_wildlife %}
+      <table class="table">
+        <thead><tr><th>Species</th><th>Count</th><th>Logged</th></tr></thead>
+        <tbody>
+        {% for s in recent_wildlife %}
+          <tr>
+            <td>{{ s.species }}</td>
+            <td>{{ s.count }}</td>
+            <td>{{ s.created_at }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">No sightings yet. The first ranger to log one starts the record.</p>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h2>Recent degradation reports</h2>
+    {% if recent_degradation %}
+      <table class="table">
+        <thead><tr><th>Location</th><th>Severity</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in recent_degradation %}
+          <tr>
+            <td>{{ r.location }}</td>
+            <td><span class="tag tag--{{ r.severity|lower }}">{{ r.severity }}</span></td>
+            <td>{{ r.status }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">No reports yet. Degraded land reported here starts restoration early.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Wildlife Monitoring — Laikipia Track{% endblock %}
+{% block content %}
+
+<section class="section-header">
+  <div class="section-header__eyebrow">Ranger tool</div>
+  <h1>Wildlife Monitoring</h1>
+  <p>Record a sighting with GPS coordinates and a photo so biodiversity trends
+     can be tracked over time.</p>
+</section>
+
+<div class="layout-split">
+  <form class="card form" method="POST" enctype="multipart/form-data">
+    <label>Species
+      <input type="text" name="species" placeholder="e.g. Grevy's zebra" required>
+    </label>
+
+    <div class="form-row">
+      <label>Number seen
+        <input type="number" name="count" min="1" value="1" required>
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>Latitude
+        <input type="text" name="latitude" placeholder="0.3556">
+      </label>
+      <label>Longitude
+        <input type="text" name="longitude" placeholder="36.9633">
+      </label>
+    </div>
+
+    <label>Photo
+      <input type="file" name="photo" accept="image/*">
+    </label>
+
+    <label>Notes
+      <textarea name="notes" rows="3" placeholder="Behaviour, herd size, condition..."></textarea>
+    </label>
+
+    <label>Recorded by
+      <input type="text" name="recorded_by" placeholder="Your name">
+    </label>
+
+    <button type="submit" class="btn">Save sighting</button>
+  </form>
+
+  <div class="card list-card">
+    <h2>Logged sightings ({{ sightings|length }})</h2>
+    {% if sightings %}
+      <ul class="record-list">
+        {% for s in sightings %}
+        <li class="record">
+          {% if s.photo_filename %}
+            <img class="record__photo" src="{{ url_for('static', filename='uploads/' + s.photo_filename) }}" alt="{{ s.species }}">
+          {% endif %}
+          <div class="record__body">
+            <div class="record__title">{{ s.species }} <span class="record__meta">&times;{{ s.count }}</span></div>
+            {% if s.latitude and s.longitude %}
+              <div class="record__meta">{{ s.latitude }}, {{ s.longitude }}</div>
+            {% endif %}
+            {% if s.notes %}<p class="record__notes">{{ s.notes }}</p>{% endif %}
+            <div class="record__footer">{{ s.recorded_by or 'Unknown ranger' }} · {{ s.created_at }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No sightings recorded yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

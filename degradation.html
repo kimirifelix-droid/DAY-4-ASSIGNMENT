@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Degradation Reporting — Laikipia Track{% endblock %}
+{% block content %}
+
+<section class="section-header">
+  <div class="section-header__eyebrow">Pastoralist tool</div>
+  <h1>Land Degradation Reporting</h1>
+  <p>Report degraded land early so restoration work can start before soil
+     loss and invasive species take hold.</p>
+</section>
+
+<div class="layout-split">
+  <form class="card form" method="POST">
+    <label>Location
+      <input type="text" name="location" placeholder="e.g. Near Ngare Ndare river bend" required>
+    </label>
+
+    <div class="form-row">
+      <label>Latitude
+        <input type="text" name="latitude" placeholder="0.2891">
+      </label>
+      <label>Longitude
+        <input type="text" name="longitude" placeholder="37.1002">
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>Severity
+        <select name="severity">
+          <option value="Low">Low</option>
+          <option value="Moderate" selected>Moderate</option>
+          <option value="Severe">Severe</option>
+        </select>
+      </label>
+      <label>Suspected cause
+        <input type="text" name="cause" placeholder="e.g. Overgrazing, drought, Opuntia">
+      </label>
+    </div>
+
+    <label>Description
+      <textarea name="description" rows="3" placeholder="What does the land look like now?"></textarea>
+    </label>
+
+    <label>Reported by
+      <input type="text" name="reported_by" placeholder="Your name">
+    </label>
+
+    <button type="submit" class="btn">Submit report</button>
+  </form>
+
+  <div class="card list-card">
+    <h2>Reports ({{ reports|length }})</h2>
+    {% if reports %}
+      <ul class="record-list">
+        {% for r in reports %}
+        <li class="record">
+          <div class="record__body">
+            <div class="record__title">{{ r.location }}
+              <span class="tag tag--{{ r.severity|lower }}">{{ r.severity }}</span>
+            </div>
+            {% if r.cause %}<div class="record__meta">Cause: {{ r.cause }}</div>{% endif %}
+            {% if r.description %}<p class="record__notes">{{ r.description }}</p>{% endif %}
+            <div class="record__footer">{{ r.reported_by or 'Unknown reporter' }} · {{ r.created_at }}</div>
+
+            <form class="status-form" method="POST" action="{{ url_for('update_degradation_status', report_id=r.id) }}">
+              <select name="status">
+                <option value="Reported" {{ 'selected' if r.status == 'Reported' }}>Reported</option>
+                <option value="Under review" {{ 'selected' if r.status == 'Under review' }}>Under review</option>
+                <option value="Restoration in progress" {{ 'selected' if r.status == 'Restoration in progress' }}>Restoration in progress</option>
+                <option value="Resolved" {{ 'selected' if r.status == 'Resolved' }}>Resolved</option>
+              </select>
+              <button type="submit" class="btn btn--small">Update status</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No degradation reports yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
